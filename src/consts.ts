@@ -50,10 +50,6 @@ export const PAGES: NavItem[] = [
 				href: "/short-thoughts",
 			},
 			{
-				title: "Random Thoughts",
-				href: "/random-thoughts",
-			},
-			{
 				title: "Recipes",
 				href: "/recipes",
 			},
@@ -69,7 +65,13 @@ export const PAGES: NavItem[] = [
 	},
 	{
 		title: "Sporatic",
-		children: SPORATIC_PAGES,
+		children: [
+			...SPORATIC_PAGES,
+			{
+				title: "Random Thoughts",
+				href: "/random-thoughts",
+			},
+		],
 	},
 	{
 		title: "About",
