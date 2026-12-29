@@ -33,6 +33,21 @@ const shortthoughts = defineCollection({
 		}),
 });
 
+const randomthoughts = defineCollection({
+	loader: glob({
+		pattern: ["**/*.md"],
+		base: "./src/content/randomthoughts"
+	}),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			pubDate: z.coerce.date(),
+			updatedDate: z.coerce.date().optional(),
+			heroImage: image().optional(),
+			tags: z.array(z.string()).optional(),
+		}),
+});
+
 // Unfinished posts I'm still working out. Listed under "Sporatic"
 const drafts = defineCollection({
 	loader: glob({
@@ -103,4 +118,4 @@ const politicalTopicLearnings = defineCollection({
 	}),
 });
 
-export const collections = { blog, shortthoughts, drafts, recipes, workoutUpdates, politicalTopics, politicalTopicLearnings };
+export const collections = { blog, shortthoughts, randomthoughts, drafts, recipes, workoutUpdates, politicalTopics, politicalTopicLearnings };

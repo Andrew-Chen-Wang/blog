@@ -6,8 +6,8 @@ import Title from "@src/components/blog/BlogHeader.astro";
 import Comments from "@src/components/blog/Comments.astro";
 import Tag from "@src/components/Tag.astro";
 
-type Props = CollectionEntry<"shortthoughts">["data"] & {
-	// URL section and content folder, so drafts can reuse this layout
+type Props = CollectionEntry<"randomthoughts">["data"] & {
+	description?: string;
 	section?: string;
 	contentDir?: string;
 };
@@ -26,7 +26,7 @@ const { title, description, pubDate, updatedDate, heroImage, tags, section = "sh
 			<div class="space-y-4 text-center">
 				<Title pubDate={pubDate} updatedDate={updatedDate} name={`title-${title}`} class="m-0 mb-2 dark:text-stone-50">{title}</Title>
 				{/* Indexed for search so results show the description, not the date and tags */}
-				<p hidden>{description}</p>
+				{description && <p hidden>{description}</p>}
 				{tags?.map((tag) => <span data-pagefind-filter={`tag:${tag}`} hidden />)}
 				{tags && tags.length > 0 && (
 					<div class="flex flex-wrap gap-2 justify-center" data-pagefind-ignore>

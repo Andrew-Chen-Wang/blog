@@ -1,0 +1,25 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import ThoughtItem from "@layouts/ThoughtItem.astro";
+import { getLocale } from "astro-i18n-aut";
+import { DEFAULT_LOCALE } from "@src/consts";
+
+export async function getStaticPaths() {
+	const thoughts = await getCollection("randomthoughts", (entry) => entry.id.startsWith(`${DEFAULT_LOCALE}/`));
+	return thoughts.map((thought) => ({
+		params: { slug: thought.id.slice(DEFAULT_LOCALE.length + 1) },
+	}));
+}
+
+const { slug } = Astro.params;
+const locale = getLocale(Astro.url) ?? DEFAULT_LOCALE;
+const thought = await getEntry("randomthoughts", `${locale}/${slug}`);
+if (!thought) {
+	return new Response(null, { status: 404 });
+}
+const { Content } = await render(thought);
+---
+
+<ThoughtItem {...thought.data} section="random-thoughts" contentDir="randomthoughts">
+	<Content />
+</ThoughtItem>

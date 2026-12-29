@@ -1,0 +1,14 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/Container.astro";
+import ThoughtList from "@components/ThoughtList.astro";
+---
+
+<Layout title="Random Thoughts">
+	<Container class="pt-16">
+		<h1>Random Thoughts</h1>
+		<ThoughtList collection="randomthoughts" section="random-thoughts">
+			<p slot="empty">No posts yet.</p>
+		</ThoughtList>
+	</Container>
+</Layout>

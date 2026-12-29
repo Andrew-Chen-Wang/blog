@@ -50,6 +50,10 @@ export const PAGES: NavItem[] = [
 				href: "/short-thoughts",
 			},
 			{
+				title: "Random Thoughts",
+				href: "/random-thoughts",
+			},
+			{
 				title: "Recipes",
 				href: "/recipes",
 			},
