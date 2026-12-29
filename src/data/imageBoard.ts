@@ -1,14 +1,5 @@
-// Image board entries.
-//
-// To add an image:
-//   1. Drop the file into `src/assets/images/image_board/`.
-//   2. Add an entry to `IMAGE_BOARD` below with the file's name, a label, a
-//      description, and the date it was created (`YYYY-MM-DD`, written by hand).
-//
-// No import needed — the file name is looked up in the folder at build time,
-// and a wrong name fails the build with the list of files it did find.
-//
-// Order doesn't matter here; the page sorts by `date`, newest first.
+// Image board entries live in image-board/*.json. Images live in
+// src/assets/images/image_board/. The Super App writes both in one commit.
 
 import type { ImageMetadata } from "astro";
 
@@ -23,15 +14,9 @@ export type ImageBoardEntry = {
 	source?: string;
 };
 
-export const IMAGE_BOARD: ImageBoardEntry[] = [
-	{
-		file: "DaTang Village Guizhou.png",
-		label: "DaTang Village, Guizhou",
-		description: "I love the tranquility and morphing of houses along the hill. Most importantly, life seems simple here.",
-		date: "2025-09-03",
-		source: "https://www.youtube.com/watch?v=-xwCf3ATd6M"
-	},
-];
+// One JSON document per board entry allows phone publishing without rewriting code.
+const entries = import.meta.glob<{ default: ImageBoardEntry }>("./image-board/*.json", { eager: true });
+export const IMAGE_BOARD: ImageBoardEntry[] = Object.values(entries).map(entry => entry.default);
 
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/images/image_board/*.{png,jpg,jpeg,webp,gif,avif,svg}", {
 	eager: true,
